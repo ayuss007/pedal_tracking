@@ -124,3 +124,19 @@ git push -u origin work
 3. Open a Pull Request from `work` to `main`.
 4. Confirm CI passes in **Actions**.
 5. Merge and add this project link to your resume.
+
+## Day 1–2 Integration: YOLOv8 player + racket detection
+
+Implemented a YOLOv8 detection module with two modes:
+
+- **Synthetic mode (default):** deterministic person/racket detections for reproducible local runs
+- **Real mode:** uses Ultralytics YOLO when available (`--real-yolo`)
+
+Run examples:
+
+```bash
+PYTHONPATH=src python -m padel_vision.cli run --video sample.mp4 --output outputs/day1_day2.json
+PYTHONPATH=src python -m padel_vision.cli run --video sample.mp4 --output outputs/day1_day2_real.json --real-yolo --yolo-model yolov8n.pt
+```
+
+The output `summary` now includes `yolo_model_loaded` and `yolo_load_error`.

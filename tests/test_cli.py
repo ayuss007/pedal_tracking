@@ -19,5 +19,6 @@ def test_cli_run(tmp_path: Path) -> None:
     completed = subprocess.run(cmd, check=True, capture_output=True, text=True)
 
     assert "Analysis complete." in completed.stdout
+    assert "yolo_loaded=" in completed.stdout
     payload = json.loads(output.read_text())
     assert payload["video_path"] == "sample.mp4"
