@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "padel-vision-ai"
+version = "0.1.0"
+description = "Portfolio-ready computer vision pipeline for padel game analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Project Author" }]
+dependencies = []
+
+[project.scripts]
+padel-vision = "padel_vision.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
